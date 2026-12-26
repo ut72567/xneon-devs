@@ -1,11 +1,674 @@
-<html>
-    <body>
-        <title>XNEON Technologies Developments | Under Development Site</title>
-    </body>
-    <head>
-        <H1>
-            Under devlopment Site!
-        </H1>
-        <p>This Site Is in Under Development, I am Independent Devloper that's why it is Taki Too Much Time </p>
-    </head>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#040406" />
+    <title>XNEON DEVS — WE INVENT. ENGINEER WITHOUT LIMITS.</title>
+    <meta
+      name="description"
+      content="XNEON DEVS — Software and systems engineering division of XNEON Technologies. Interactive WebGL platform showcasing XNEON Forgix, Keevo, and Kinora OS."
+    />
+    <link rel="canonical" href="https://devs.xneon.qzz.io/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta property="og:site_name" content="XNEON DEVS" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="XNEON DEVS — WE INVENT. ENGINEER WITHOUT LIMITS." />
+    <meta
+      property="og:description"
+      content="Software and systems engineering division of XNEON Technologies. Explore XNEON Forgix, Keevo, and Kinora OS."
+    />
+    <meta property="og:url" content="https://devs.xneon.qzz.io/" />
+    <meta property="og:image" content="https://devs.xneon.qzz.io/favicon.png" />
+  </head>
+  <body>
+    <!-- Fixed Full-Viewport Interactive WebGL Particle Canvas -->
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+    <!-- Subtle atmospheric vignette layer -->
+    <div class="ambient-vignette" aria-hidden="true"></div>
+
+    <!-- Minimal Navigation Header -->
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <a href="/" class="brand-lockup" aria-label="XNEON DEVS Home">
+          <img
+            src="/assets/xneon-logo.png"
+            alt="XNEON"
+            class="official-logo-img"
+            width="512"
+            height="108"
+          />
+          <span class="brand-divider" aria-hidden="true">/</span>
+          <span class="brand-sub">DEVS</span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="/" class="is-current">Home</a>
+          <a href="/about.html">About</a>
+          <a href="/engineering.html">Engineering</a>
+
+          <div class="nav-dropdown">
+            <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+              Products
+              <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" />
+              </svg>
+            </button>
+            <div class="nav-dropdown-menu" role="menu">
+              <a href="/products.html" role="menuitem">All Products <span class="mono-tag">03</span></a>
+              <a href="/products/forgix.html" role="menuitem">XNEON Forgix <span class="mono-tag">DEV</span></a>
+              <a href="/products/keevo.html" role="menuitem">Keevo <span class="mono-tag">PRE</span></a>
+              <a href="/products/kinora-os.html" role="menuitem">Kinora OS <span class="mono-tag">OSS</span></a>
+            </div>
+          </div>
+
+          <div class="nav-dropdown">
+            <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+              Resources
+              <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" />
+              </svg>
+            </button>
+            <div class="nav-dropdown-menu" role="menu">
+              <a href="/docs.html" role="menuitem">Documentation</a>
+              <a href="/downloads.html" role="menuitem">Downloads</a>
+              <a href="/open-source.html" role="menuitem">Open Source</a>
+              <a href="/updates.html" role="menuitem">Updates &amp; Changelog</a>
+              <a href="/contact.html" role="menuitem">Contact &amp; Community</a>
+            </div>
+          </div>
+        </nav>
+
+        <div class="header-meta">
+          <div class="scene-telemetry" aria-live="polite">
+            <span class="telemetry-dot" aria-hidden="true"></span>
+            <span id="hud-scene-label">01 / FORMATION</span>
+          </div>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label="Toggle navigation menu"
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+      <div class="scroll-progress-track" aria-hidden="true">
+        <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="/" data-drawer-link>Home — Interactive Experience</a>
+        <a href="/about.html" data-drawer-link>About XNEON</a>
+        <a href="/engineering.html" data-drawer-link>Engineering</a>
+        <div class="mobile-nav-group-label">Products</div>
+        <a href="/products.html" class="is-sublink" data-drawer-link>Ecosystem Overview</a>
+        <a href="/products/forgix.html" class="is-sublink" data-drawer-link>XNEON Forgix</a>
+        <a href="/products/keevo.html" class="is-sublink" data-drawer-link>Keevo</a>
+        <a href="/products/kinora-os.html" class="is-sublink" data-drawer-link>Kinora OS</a>
+        <div class="mobile-nav-group-label">Developer Resources</div>
+        <a href="/docs.html" class="is-sublink" data-drawer-link>Documentation</a>
+        <a href="/downloads.html" class="is-sublink" data-drawer-link>Downloads</a>
+        <a href="/open-source.html" class="is-sublink" data-drawer-link>Open Source</a>
+        <a href="/updates.html" class="is-sublink" data-drawer-link>Updates &amp; Changelog</a>
+        <a href="/contact.html" class="is-sublink" data-drawer-link>Contact &amp; Community</a>
+      </nav>
+    </div>
+
+    <!-- Desktop Scene Choreography Rail -->
+    <aside class="scene-rail" aria-label="Scroll scene navigation">
+      <button type="button" class="rail-node is-active" data-target="scene-hero" aria-label="Jump to Scene 1 Formation">
+        <span class="rail-pip"></span>
+        <span class="rail-text">01 Formation</span>
+      </button>
+      <button type="button" class="rail-node" data-target="scene-intro" aria-label="Jump to Scene 2 Disassembly">
+        <span class="rail-pip"></span>
+        <span class="rail-text">02 Disassembly</span>
+      </button>
+      <button type="button" class="rail-node" data-target="scene-updates" aria-label="Jump to Scene 3 Transformation">
+        <span class="rail-pip"></span>
+        <span class="rail-text">03 Topology</span>
+      </button>
+      <button type="button" class="rail-node" data-target="product-forgix" aria-label="Jump to Scene 4 Ecosystem">
+        <span class="rail-pip"></span>
+        <span class="rail-text">04 Ecosystem</span>
+      </button>
+      <button type="button" class="rail-node" data-target="scene-final" aria-label="Jump to Scene 5 Assembly">
+        <span class="rail-pip"></span>
+        <span class="rail-text">05 Logo Assembly</span>
+      </button>
+    </aside>
+
+    <main id="main-content">
+      <!-- 1. HERO / SCENE 1: FORMATION -->
+      <section class="section hero-section" id="scene-hero">
+        <div class="container hero-layout">
+          <div class="hero-eyebrow">
+            <span class="mono-tag">XNEON TECHNOLOGIES // SOFTWARE &amp; SYSTEMS DIVISION</span>
+          </div>
+
+          <div class="hero-core-space">
+            <h1 class="hero-title">
+              <span class="title-line">WE INVENT.</span>
+              <span class="title-line title-accent">ENGINEER WITHOUT LIMITS.</span>
+            </h1>
+            <p class="hero-lead">
+              XNEON DEVS builds low-level Android &amp; Linux engineering toolkits, focused personal
+              workspaces, and experimental operating-system initiatives from first principles.
+            </p>
+            <div class="hero-actions">
+              <a href="/products.html" class="btn btn-primary">Explore Ecosystem</a>
+              <a href="/engineering.html" class="btn btn-ghost">Engineering Overview</a>
+            </div>
+          </div>
+
+          <div class="hero-footer-bar">
+            <div class="hero-hint">
+              <span class="mono-tag">SCROLL TO DISASSEMBLE CORE</span>
+              <span class="scroll-line" aria-hidden="true"></span>
+            </div>
+            <div class="hero-coords mono-tag" id="hud-particle-count">
+              GPU FIELD // CALIBRATING
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. XNEON INTRODUCTION / SCENE 2: DISASSEMBLY -->
+      <section class="section intro-section" id="scene-intro" data-reveal>
+        <div class="container">
+          <div class="section-header">
+            <span class="section-index mono-tag">01 // DIVISION IDENTITY</span>
+            <h2 class="section-title">Precision systems engineering at the edge of hardware and interface.</h2>
+          </div>
+
+          <div class="intro-grid">
+            <p class="intro-manifesto">
+              Within <strong>XNEON Technologies</strong>, <strong>XNEON DEVS</strong> operates as a focused
+              engineering laboratory. We strip away unnecessary abstraction to build deterministic toolchains,
+              lean device software, and intentional personal environments.
+            </p>
+
+            <div class="pillars-grid">
+              <article class="pillar-item">
+                <span class="pillar-num mono-tag">01</span>
+                <h3>First-Principles Systems</h3>
+                <p>From device bring-up and image engineering to user-space interfaces, every layer is crafted for hardware reality.</p>
+              </article>
+              <article class="pillar-item">
+                <span class="pillar-num mono-tag">02</span>
+                <h3>Zero-Noise Craft</h3>
+                <p>Software should accelerate thought rather than interrupt it. Minimal surfaces, tactile motion, clear intent.</p>
+              </article>
+              <article class="pillar-item">
+                <span class="pillar-num mono-tag">03</span>
+                <h3>Open Technical Rigor</h3>
+                <p>Public source trees, transparent engineering progress, and clean documentation for hardware and software builders.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. STATISTICS SECTION -->
+      <section class="section stats-section" id="scene-stats" data-reveal>
+        <div class="container">
+          <div class="section-header compact">
+            <span class="section-index mono-tag">02 // PLATFORM SNAPSHOT</span>
+            <h2 class="section-title">Focused initiatives across firmware, workspace, and OS R&amp;D.</h2>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-cell">
+              <div class="stat-value" data-count-target="3" data-count-suffix="">3</div>
+              <div class="stat-label">Core Flagship Initiatives</div>
+              <div class="stat-note mono-tag">FORGIX / KEEVO / KINORA OS</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-value" data-count-target="5" data-count-suffix="+">5+</div>
+              <div class="stat-label">Public XNEON GitHub Repos</div>
+              <div class="stat-note mono-tag">GITHUB.COM/UT72567</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-value" data-count-target="7" data-count-suffix="">7</div>
+              <div class="stat-label">Scroll-Driven GPU Formations</div>
+              <div class="stat-note mono-tag">REAL-TIME GLSL MORPHING</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-value" data-count-target="100" data-count-suffix="%">100%</div>
+              <div class="stat-label">Independent Engineering</div>
+              <div class="stat-note mono-tag">BUILT BY XNEON DEVS</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. LATEST UPDATES / SCENE 3: TRANSFORMATION -->
+      <section class="section updates-section" id="scene-updates" data-reveal>
+        <div class="container">
+          <div class="updates-top">
+            <div class="section-header">
+              <span class="section-index mono-tag">03 // ENGINEERING DISPATCHES</span>
+              <h2 class="section-title">Latest development &amp; platform progress.</h2>
+            </div>
+
+            <div class="filter-bar" role="tablist" aria-label="Filter updates by division">
+              <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+              <button type="button" class="filter-btn" data-filter="forgix" role="tab" aria-selected="false">Forgix</button>
+              <button type="button" class="filter-btn" data-filter="keevo" role="tab" aria-selected="false">Keevo</button>
+              <button type="button" class="filter-btn" data-filter="kinora" role="tab" aria-selected="false">Kinora OS</button>
+            </div>
+          </div>
+
+          <div class="updates-list" id="updates-list">
+            <article class="update-row" data-category="kinora">
+              <div class="update-meta mono-tag">
+                <span class="update-date">ACTIVE R&amp;D</span>
+                <span class="update-tag">KINORA OS // LINUX</span>
+              </div>
+              <div class="update-body">
+                <h3>Lightweight Linux Bring-Up for Samsung Galaxy J2 (SM-J200G)</h3>
+                <p>Ongoing kernel and mobile Linux environment engineering targeting Exynos 3475 / j2lte hardware.</p>
+              </div>
+              <button type="button" class="update-expand mono-tag" aria-expanded="false">Spec Notes</button>
+              <div class="update-details" hidden>
+                <p>Public source repositories are maintained at github.com/ut72567/Kinora-OS and github.com/ut72567/Kinora-OS-J200G.</p>
+              </div>
+            </article>
+
+            <article class="update-row" data-category="forgix">
+              <div class="update-meta mono-tag">
+                <span class="update-date">IN DEVELOPMENT</span>
+                <span class="update-tag">XNEON FORGIX // TOOLKIT</span>
+              </div>
+              <div class="update-body">
+                <h3>Android Image Engineering &amp; Custom-ROM Workflow Architecture</h3>
+                <p>Consolidating boot, vendor, and system image inspection and custom-ROM preparation into a structured toolkit.</p>
+              </div>
+              <button type="button" class="update-expand mono-tag" aria-expanded="false">Spec Notes</button>
+              <div class="update-details" hidden>
+                <p>Currently under active internal development. Follow the Forgix product page and Documentation portal for workflow guides and release readiness.</p>
+              </div>
+            </article>
+
+            <article class="update-row" data-category="keevo">
+              <div class="update-meta mono-tag">
+                <span class="update-date">PRE-RELEASE</span>
+                <span class="update-tag">KEEVO // WORKSPACE</span>
+              </div>
+              <div class="update-body">
+                <h3>Personal Digital Workspace Design &amp; Core Architecture</h3>
+                <p>Designing a focused, calm digital environment uniting structured notes, tasks, and engineering workflows.</p>
+              </div>
+              <button type="button" class="update-expand mono-tag" aria-expanded="false">Spec Notes</button>
+              <div class="update-details" hidden>
+                <p>Interface layout and modular workspace architecture are in active prototyping prior to initial preview builds.</p>
+              </div>
+            </article>
+          </div>
+          <div style="margin-top: 24px;">
+            <a href="/updates.html" class="btn btn-ghost">View Full Changelog &rarr;</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. PRODUCT ECOSYSTEM / SCENE 4: PRODUCT FORMATION -->
+      <section class="ecosystem-wrapper" id="scene-ecosystem">
+        <div class="container ecosystem-intro" data-reveal>
+          <span class="section-index mono-tag">04 // PRODUCT ECOSYSTEM</span>
+          <h2 class="section-title">Three distinct architectures. One engineering standard.</h2>
+        </div>
+
+        <!-- Product 1: XNEON FORGIX -->
+        <article class="product-stage product-align-left" id="product-forgix" data-reveal>
+          <div class="container product-grid">
+            <div class="product-card product-forgix-theme">
+              <div class="product-header">
+                <span class="product-badge mono-tag">04A // ACTIVE DEVELOPMENT — ANDROID TOOLKIT</span>
+                <h3 class="product-name">XNEON FORGIX</h3>
+                <p class="product-tagline">Android image engineering and custom-ROM development toolkit.</p>
+              </div>
+
+              <div class="product-tabs" role="tablist" aria-label="XNEON Forgix details">
+                <button type="button" class="tab-btn is-active" data-tab-group="forgix" data-tab="overview" role="tab" aria-selected="true">Overview</button>
+                <button type="button" class="tab-btn" data-tab-group="forgix" data-tab="workflow" role="tab" aria-selected="false">Workflows</button>
+                <button type="button" class="tab-btn" data-tab-group="forgix" data-tab="status" role="tab" aria-selected="false">Status</button>
+              </div>
+
+              <div class="tab-panels" data-panel-group="forgix">
+                <div class="tab-panel is-active" data-panel="overview">
+                  <p>
+                    Built for custom-ROM developers and device maintainers who need clean, repeatable control
+                    over Android system images, partition inspection, and build preparation.
+                  </p>
+                  <ul class="spec-bullets">
+                    <li>Android image inspection, unpacking, and repackaging workflows</li>
+                    <li>Structured custom-ROM build and customization pipelines</li>
+                    <li>Designed to replace fragmented, error-prone manual scripts</li>
+                  </ul>
+                </div>
+                <div class="tab-panel" data-panel="workflow" hidden>
+                  <p>
+                    Focuses on clear, predictable stages from stock or vendor image extraction through overlay
+                    customization and final flashable artifact packaging.
+                  </p>
+                </div>
+                <div class="tab-panel" data-panel="status" hidden>
+                  <div class="mini-specs">
+                    <div><span class="mono-tag">STATUS</span><strong>Active Development</strong></div>
+                    <div><span class="mono-tag">CATEGORY</span><strong>Android Image Toolkit</strong></div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-top: 24px;">
+                <a href="/products/forgix.html" class="btn btn-primary">Explore XNEON Forgix</a>
+              </div>
+            </div>
+            <div class="product-sculpture-space" aria-hidden="true">
+              <span class="sculpture-caption mono-tag">FORMATION // HEX PARTITION MONOLITH</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 2: KEEVO -->
+        <article class="product-stage product-align-right" id="product-keevo" data-reveal>
+          <div class="container product-grid">
+            <div class="product-sculpture-space" aria-hidden="true">
+              <span class="sculpture-caption mono-tag">FORMATION // ARCHITECTURAL VAULT</span>
+            </div>
+            <div class="product-card product-keevo-theme">
+              <div class="product-header">
+                <span class="product-badge mono-tag">04B // PRE-RELEASE — PERSONAL WORKSPACE</span>
+                <h3 class="product-name">KEEVO</h3>
+                <p class="product-tagline">A premium personal digital workspace designed for deep clarity.</p>
+              </div>
+
+              <div class="product-tabs" role="tablist" aria-label="Keevo details">
+                <button type="button" class="tab-btn is-active" data-tab-group="keevo" data-tab="overview" role="tab" aria-selected="true">Workspace</button>
+                <button type="button" class="tab-btn" data-tab-group="keevo" data-tab="positioning" role="tab" aria-selected="false">Positioning</button>
+                <button type="button" class="tab-btn" data-tab-group="keevo" data-tab="status" role="tab" aria-selected="false">Status</button>
+              </div>
+
+              <div class="tab-panels" data-panel-group="keevo">
+                <div class="tab-panel is-active" data-panel="overview">
+                  <p>
+                    Keevo is conceived as an uncluttered personal command space where structured notes,
+                    technical thoughts, and daily workflows coexist without visual noise.
+                  </p>
+                  <ul class="spec-bullets">
+                    <li>Calm, distraction-free surface with typographic precision</li>
+                    <li>Modular organization tailored for builders and researchers</li>
+                    <li>Intentional interaction speed over bloated feature sprawl</li>
+                  </ul>
+                </div>
+                <div class="tab-panel" data-panel="positioning" hidden>
+                  <p>
+                    Built against the grain of heavy, noisy productivity suites—prioritizing focus, legibility,
+                    and personal ownership of your workspace.
+                  </p>
+                </div>
+                <div class="tab-panel" data-panel="status" hidden>
+                  <div class="mini-specs">
+                    <div><span class="mono-tag">STATUS</span><strong>Pre-Release / Design</strong></div>
+                    <div><span class="mono-tag">CATEGORY</span><strong>Digital Workspace</strong></div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-top: 24px;">
+                <a href="/products/keevo.html" class="btn btn-primary">Explore Keevo</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 3: KINORA OS -->
+        <article class="product-stage product-align-left" id="product-kinora" data-reveal>
+          <div class="container product-grid">
+            <div class="product-card product-kinora-theme">
+              <div class="product-header">
+                <span class="product-badge mono-tag">04C // EXPERIMENTAL OS — OPEN SOURCE</span>
+                <h3 class="product-name">KINORA OS</h3>
+                <p class="product-tagline">An experimental operating-system initiative exploring lightweight mobile computing.</p>
+              </div>
+
+              <div class="product-tabs" role="tablist" aria-label="Kinora OS details">
+                <button type="button" class="tab-btn is-active" data-tab-group="kinora" data-tab="overview" role="tab" aria-selected="true">Overview</button>
+                <button type="button" class="tab-btn" data-tab-group="kinora" data-tab="targets" role="tab" aria-selected="false">Targets</button>
+                <button type="button" class="tab-btn" data-tab-group="kinora" data-tab="status" role="tab" aria-selected="false">Status</button>
+              </div>
+
+              <div class="tab-panels" data-panel-group="kinora">
+                <div class="tab-panel is-active" data-panel="overview">
+                  <p>
+                    Kinora OS investigates lightweight Linux-based mobile operating-system bring-up,
+                    lean user-space design, and running modern independent OS stacks on constrained hardware.
+                  </p>
+                  <ul class="spec-bullets">
+                    <li>Independent Linux mobile OS architecture and kernel integration</li>
+                    <li>Hardware bring-up targeting Exynos 3475 / Samsung Galaxy J2</li>
+                    <li>Open-source development hosted publicly on GitHub</li>
+                  </ul>
+                </div>
+                <div class="tab-panel" data-panel="targets" hidden>
+                  <div class="mini-specs">
+                    <div><span class="mono-tag">PRIMARY TARGET</span><strong>Galaxy J2 (SM-J200G / j2lte)</strong></div>
+                    <div><span class="mono-tag">SOC</span><strong>Exynos 3475</strong></div>
+                  </div>
+                </div>
+                <div class="tab-panel" data-panel="status" hidden>
+                  <div class="mini-specs">
+                    <div><span class="mono-tag">STATUS</span><strong>Experimental / Active R&amp;D</strong></div>
+                    <div><span class="mono-tag">LICENSE</span><strong>Open Source (GitHub)</strong></div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-top: 24px;">
+                <a href="/products/kinora-os.html" class="btn btn-primary">Explore Kinora OS</a>
+              </div>
+            </div>
+            <div class="product-sculpture-space" aria-hidden="true">
+              <span class="sculpture-caption mono-tag">FORMATION // MICROKERNEL WAVE</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 6. ENGINEERING & DEVELOPMENT -->
+      <section class="section engineering-section" id="scene-engineering" data-reveal>
+        <div class="container">
+          <div class="section-header">
+            <span class="section-index mono-tag">05 // ENGINEERING &amp; DEVELOPMENT</span>
+            <h2 class="section-title">How we architect software that endures.</h2>
+          </div>
+
+          <div class="eng-grid">
+            <article class="eng-card">
+              <span class="eng-code mono-tag">STACK 01</span>
+              <h3>Hardware &amp; Kernel Bring-Up</h3>
+              <p>Linux and Android device bring-up, bootloader workflows, and system tuning on real mobile hardware.</p>
+            </article>
+            <article class="eng-card">
+              <span class="eng-code mono-tag">STACK 02</span>
+              <h3>Firmware &amp; ROM Engineering</h3>
+              <p>Structured partition tooling, system image customization, and clean reproducible packaging pipelines.</p>
+            </article>
+            <article class="eng-card">
+              <span class="eng-code mono-tag">STACK 03</span>
+              <h3>Real-Time Graphics &amp; WebGL</h3>
+              <p>Custom GLSL shaders, adaptive GPU rendering budgets, and scroll-synchronized interactive experiences.</p>
+            </article>
+            <article class="eng-card">
+              <span class="eng-code mono-tag">STACK 04</span>
+              <h3>Focused Digital Interfaces</h3>
+              <p>Minimalist, high-contrast software environments built for clarity, responsiveness, and zero clutter.</p>
+            </article>
+          </div>
+          <div style="margin-top: 28px;">
+            <a href="/engineering.html" class="btn btn-ghost">Explore Engineering Activities &rarr;</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. OPEN-SOURCE SECTION -->
+      <section class="section opensource-section" id="scene-opensource" data-reveal>
+        <div class="container">
+          <div class="os-header-row">
+            <div class="section-header">
+              <span class="section-index mono-tag">06 // OPEN SOURCE</span>
+              <h2 class="section-title">Built in the open on GitHub.</h2>
+            </div>
+            <p class="os-lead">
+              Public operating-system experiments, device trees, and the XNEON DEVS web platform
+              are available to inspect and contribute to on GitHub.
+            </p>
+          </div>
+
+          <div class="repo-grid">
+            <article class="repo-card">
+              <div class="repo-top mono-tag">
+                <span>ut72567/Kinora-OS</span>
+                <span>PUBLIC</span>
+              </div>
+              <p>Lightweight Linux-based mobile operating system initiative for Samsung Galaxy J2 (SM-J200G / j2lte).</p>
+              <div class="repo-bottom">
+                <a href="https://github.com/ut72567/Kinora-OS" target="_blank" rel="noopener noreferrer" class="mono-tag">View Repository &rarr;</a>
+                <button type="button" class="copy-cli-btn mono-tag" data-copy="git clone https://github.com/ut72567/Kinora-OS.git">
+                  Copy Clone CLI
+                </button>
+              </div>
+            </article>
+
+            <article class="repo-card">
+              <div class="repo-top mono-tag">
+                <span>ut72567/Kinora-OS-J200G</span>
+                <span>PUBLIC</span>
+              </div>
+              <p>Independent Linux mobile OS bring-up targeting Samsung Galaxy J2 (SM-J200G / Exynos 3475).</p>
+              <div class="repo-bottom">
+                <a href="https://github.com/ut72567/Kinora-OS-J200G" target="_blank" rel="noopener noreferrer" class="mono-tag">View Repository &rarr;</a>
+                <button type="button" class="copy-cli-btn mono-tag" data-copy="git clone https://github.com/ut72567/Kinora-OS-J200G.git">
+                  Copy Clone CLI
+                </button>
+              </div>
+            </article>
+
+            <article class="repo-card">
+              <div class="repo-top mono-tag">
+                <span>ut72567/xneon-os-sm-j200g</span>
+                <span>PUBLIC</span>
+              </div>
+              <p>XNEON OS 1.0 (Android 10) device engineering for Samsung Galaxy J2 (SM-J200G / j2lte).</p>
+              <div class="repo-bottom">
+                <a href="https://github.com/ut72567/xneon-os-sm-j200g" target="_blank" rel="noopener noreferrer" class="mono-tag">View Repository &rarr;</a>
+                <button type="button" class="copy-cli-btn mono-tag" data-copy="git clone https://github.com/ut72567/xneon-os-sm-j200g.git">
+                  Copy Clone CLI
+                </button>
+              </div>
+            </article>
+          </div>
+          <div style="margin-top: 28px;">
+            <a href="/open-source.html" class="btn btn-ghost">Open Source Portal &rarr;</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. ABOUT XNEON / SCENE 5: FINAL OFFICIAL LOGO ASSEMBLY -->
+      <section class="section final-section" id="scene-final" data-reveal>
+        <div class="container final-layout">
+          <span class="final-logo-stage-note mono-tag">05 // COMPLETE OFFICIAL XNEON LOGO ASSEMBLED ABOVE</span>
+          <span class="section-index mono-tag">07 // ABOUT XNEON TECHNOLOGIES</span>
+          <h2 class="final-headline">
+            WE INVENT.<br />
+            <span>ENGINEER WITHOUT LIMITS.</span>
+          </h2>
+          <p class="final-copy">
+            XNEON Technologies exists to build foundational software that respects user agency,
+            hardware capability, and disciplined engineering. Explore the division philosophy,
+            documentation portal, and active initiatives across XNEON DEVS.
+          </p>
+          <div class="final-actions">
+            <a href="/about.html" class="btn btn-primary">About XNEON</a>
+            <a href="/docs.html" class="btn btn-ghost">Documentation Portal</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 9. PROFESSIONAL FOOTER -->
+    <footer class="site-footer" id="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="brand-lockup" aria-label="XNEON DEVS Home">
+            <img
+              src="/assets/xneon-logo.png"
+              alt="XNEON"
+              class="official-logo-img"
+              width="512"
+              height="108"
+            />
+            <span class="brand-divider" aria-hidden="true">/</span>
+            <span class="brand-sub">DEVS</span>
+          </a>
+          <p class="footer-tagline">Software &amp; Systems Engineering Division of XNEON Technologies.</p>
+          <p class="footer-motto mono-tag">WE INVENT. // ENGINEER WITHOUT LIMITS.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="mono-tag">PLATFORMS</h3>
+          <ul>
+            <li><a href="/products.html">All Products</a></li>
+            <li><a href="/products/forgix.html">XNEON Forgix</a></li>
+            <li><a href="/products/keevo.html">Keevo</a></li>
+            <li><a href="/products/kinora-os.html">Kinora OS</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="mono-tag">DEVELOPERS</h3>
+          <ul>
+            <li><a href="/docs.html">Documentation</a></li>
+            <li><a href="/downloads.html">Downloads</a></li>
+            <li><a href="/open-source.html">Open Source</a></li>
+            <li><a href="/updates.html">Updates &amp; Changelog</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="mono-tag">DIVISION &amp; ENGINE</h3>
+          <ul>
+            <li><a href="/about.html">About XNEON</a></li>
+            <li><a href="/engineering.html">Engineering</a></li>
+            <li><a href="/contact.html">Contact &amp; Community</a></li>
+            <li><a href="https://github.com/ut72567/xneon-devs" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
+          </ul>
+          <div class="motion-control" style="margin-top: 14px;">
+            <button type="button" class="motion-toggle-btn mono-tag" id="motion-toggle-btn">
+              Motion: Dynamic
+            </button>
+          </div>
+          <p class="footer-tech mono-tag" id="footer-renderer-info">
+            WebGL Particle Engine
+          </p>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <span class="mono-tag">&copy; 2026 XNEON TECHNOLOGIES — XNEON DEVS</span>
+        <span class="mono-tag">DEVS.XNEON.QZZ.IO // ENGINEER WITHOUT LIMITS</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://devs.xneon.qzz.io/sitemap.xml
