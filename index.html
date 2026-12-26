@@ -106,7 +106,7 @@
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
       <nav class="mobile-nav" aria-label="Mobile navigation">
-        <a href="/" data-drawer-link>Home — Interactive Experience</a>
+        <a href="/" data-drawer-link>Home</a>
         <a href="/about.html" data-drawer-link>About XNEON</a>
         <a href="/engineering.html" data-drawer-link>Engineering</a>
         <div class="mobile-nav-group-label">Products</div>
@@ -332,45 +332,46 @@
           <div class="container product-grid">
             <div class="product-card product-forgix-theme">
               <div class="product-header">
-                <span class="product-badge mono-tag">04A // ACTIVE DEVELOPMENT — ANDROID TOOLKIT</span>
+                <span class="product-badge mono-tag">04A // GPL-3.0 — ANDROID ENGINEERING TOOLKIT</span>
                 <h3 class="product-name">XNEON FORGIX</h3>
-                <p class="product-tagline">Android image engineering and custom-ROM development toolkit.</p>
+                <p class="product-tagline">Native Android image engineering and custom-ROM toolkit (v1.2.0).</p>
               </div>
 
               <div class="product-tabs" role="tablist" aria-label="XNEON Forgix details">
                 <button type="button" class="tab-btn is-active" data-tab-group="forgix" data-tab="overview" role="tab" aria-selected="true">Overview</button>
-                <button type="button" class="tab-btn" data-tab-group="forgix" data-tab="workflow" role="tab" aria-selected="false">Workflows</button>
-                <button type="button" class="tab-btn" data-tab-group="forgix" data-tab="status" role="tab" aria-selected="false">Status</button>
+                <button type="button" class="tab-btn" data-tab-group="forgix" data-tab="workflow" role="tab" aria-selected="false">Modules</button>
+                <button type="button" class="tab-btn" data-tab-group="forgix" data-tab="status" role="tab" aria-selected="false">Release</button>
               </div>
 
               <div class="tab-panels" data-panel-group="forgix">
                 <div class="tab-panel is-active" data-panel="overview">
                   <p>
-                    Built for custom-ROM developers and device maintainers who need clean, repeatable control
-                    over Android system images, partition inspection, and build preparation.
+                    Built with Kotlin, Jetpack Compose, and Material 3 by XNEON Technologies for Android 10+ (ARM64)
+                    firmware analysis, image unpacking/repacking, and custom-ROM workflows without root.
                   </p>
                   <ul class="spec-bullets">
-                    <li>Android image inspection, unpacking, and repackaging workflows</li>
-                    <li>Structured custom-ROM build and customization pipelines</li>
-                    <li>Designed to replace fragmented, error-prone manual scripts</li>
+                    <li>BootForge, ImageForge, PayloadForge &amp; PartitionForge (`super.img`)</li>
+                    <li>FirmwareForge (DTB/DTBO/ELF), ArchiveForge, DroidDoctor &amp; DroidTerminal</li>
+                    <li>ROMWorkspace &amp; Porting Compatibility Analyzer via Storage Access Framework</li>
                   </ul>
                 </div>
                 <div class="tab-panel" data-panel="workflow" hidden>
                   <p>
-                    Focuses on clear, predictable stages from stock or vendor image extraction through overlay
-                    customization and final flashable artifact packaging.
+                    Unifies 9 modular firmware tools inside one non-root `com.xneon.forgix` application with
+                    operation-level transparency (`AVAILABLE`, `INSPECT_ONLY`, `PARTIAL`).
                   </p>
                 </div>
                 <div class="tab-panel" data-panel="status" hidden>
                   <div class="mini-specs">
-                    <div><span class="mono-tag">STATUS</span><strong>Active Development</strong></div>
-                    <div><span class="mono-tag">CATEGORY</span><strong>Android Image Toolkit</strong></div>
+                    <div><span class="mono-tag">VERSION</span><strong>v1.2.0 (GPL-3.0)</strong></div>
+                    <div><span class="mono-tag">REPOSITORY</span><strong>XNEON-Technologies/FORGIX</strong></div>
                   </div>
                 </div>
               </div>
 
-              <div style="margin-top: 24px;">
+              <div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px;">
                 <a href="/products/forgix.html" class="btn btn-primary">Explore XNEON Forgix</a>
+                <a href="https://github.com/XNEON-Technologies/FORGIX" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub Repo</a>
               </div>
             </div>
             <div class="product-sculpture-space" aria-hidden="true">
@@ -537,6 +538,20 @@
           <div class="repo-grid">
             <article class="repo-card">
               <div class="repo-top mono-tag">
+                <span>XNEON-Technologies/FORGIX</span>
+                <span>GPL-3.0</span>
+              </div>
+              <p>XNEON FORGIX (v1.2.0) — Native Android Engineering Toolkit built with Kotlin, Jetpack Compose, and Material 3.</p>
+              <div class="repo-bottom">
+                <a href="https://github.com/XNEON-Technologies/FORGIX" target="_blank" rel="noopener noreferrer" class="mono-tag">View Repository &rarr;</a>
+                <button type="button" class="copy-cli-btn mono-tag" data-copy="git clone https://github.com/XNEON-Technologies/FORGIX.git">
+                  Copy Clone CLI
+                </button>
+              </div>
+            </article>
+
+            <article class="repo-card">
+              <div class="repo-top mono-tag">
                 <span>ut72567/Kinora-OS</span>
                 <span>PUBLIC</span>
               </div>
@@ -558,20 +573,6 @@
               <div class="repo-bottom">
                 <a href="https://github.com/ut72567/Kinora-OS-J200G" target="_blank" rel="noopener noreferrer" class="mono-tag">View Repository &rarr;</a>
                 <button type="button" class="copy-cli-btn mono-tag" data-copy="git clone https://github.com/ut72567/Kinora-OS-J200G.git">
-                  Copy Clone CLI
-                </button>
-              </div>
-            </article>
-
-            <article class="repo-card">
-              <div class="repo-top mono-tag">
-                <span>ut72567/xneon-os-sm-j200g</span>
-                <span>PUBLIC</span>
-              </div>
-              <p>XNEON OS 1.0 (Android 10) device engineering for Samsung Galaxy J2 (SM-J200G / j2lte).</p>
-              <div class="repo-bottom">
-                <a href="https://github.com/ut72567/xneon-os-sm-j200g" target="_blank" rel="noopener noreferrer" class="mono-tag">View Repository &rarr;</a>
-                <button type="button" class="copy-cli-btn mono-tag" data-copy="git clone https://github.com/ut72567/xneon-os-sm-j200g.git">
                   Copy Clone CLI
                 </button>
               </div>
