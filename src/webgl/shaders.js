@@ -1,7 +1,7 @@
 /**
  * Custom GLSL vertex & fragment shaders for XNEON DEVS scroll-driven
  * GPU particle morphing, curl-swirl dispersion, pointer field interaction,
- * and darker, sharply separated crimson particle illumination.
+ * and crisp, high-contrast dark-crimson particle illumination.
  */
 
 export const particleVertexShader = /* glsl */ `
@@ -100,12 +100,12 @@ export const particleVertexShader = /* glsl */ `
     if (introInv > 0.001) {
       float introEase = introInv * introInv;
       vec3 introSpread = vec3(
-        (aSeed.x - 0.5) * 9.0,
-        (aSeed.y - 0.5) * 6.5,
-        (aSeed.z - 0.35) * 7.5
+        (aSeed.x - 0.5) * 4.8,
+        (aSeed.y - 0.5) * 3.6,
+        (aSeed.z - 0.35) * 4.2
       );
       morphed = mix(morphed, morphed + introSpread, introEase * uMotionScale);
-      morphed.xz = rot2D(introEase * 1.6 * uMotionScale) * morphed.xz;
+      morphed.xz = rot2D(introEase * 1.35 * uMotionScale) * morphed.xz;
     }
 
     // Stabilize final official XNEON logo so wordmark reads clearly face-on
@@ -141,14 +141,14 @@ export const particleVertexShader = /* glsl */ `
     if (uPointerStrength > 0.005) {
       vec2 toParticle = morphed.xy - uPointerWorld;
       float dist = length(toParticle);
-      float radius = 1.35 * uFormationScale;
+      float radius = 1.40 * uFormationScale;
       if (dist < radius) {
         float force = (1.0 - dist / radius);
         force = force * force * uPointerStrength;
         vec2 pushDir = dist > 0.0001 ? toParticle / dist : vec2(0.0, 1.0);
         vec2 tangent = vec2(-pushDir.y, pushDir.x);
-        morphed.xy += (pushDir * 0.32 + tangent * 0.18) * force * uMotionScale;
-        morphed.z += 0.26 * force * uMotionScale;
+        morphed.xy += (pushDir * 0.34 + tangent * 0.20) * force * uMotionScale;
+        morphed.z += 0.28 * force * uMotionScale;
         pointerGlow = force;
       }
     }
@@ -156,27 +156,25 @@ export const particleVertexShader = /* glsl */ `
     vec4 mvPosition = modelViewMatrix * vec4(morphed, 1.0);
     gl_Position = projectionMatrix * mvPosition;
 
-    // Crisper, smaller point sizes so individual particles stay distinguishable
+    // Distinguishable yet crisp dot sizes across both desktop and high-DPI Android displays
     float perspectiveDepth = max(1.4, -mvPosition.z);
-    float baseSize = mix(6.2, 15.2, aSeed.y);
-    // Slightly tighter particles when locked onto official logo glyphs for razor readability
-    baseSize *= mix(1.0, 0.86, logoStabilize);
-    float energyBoost = 1.0 + flightAmp * 0.22 + pointerGlow * 0.36;
+    float baseSize = mix(11.0, 23.0, aSeed.y);
+    baseSize *= mix(1.0, 0.88, logoStabilize);
+    float energyBoost = 1.0 + flightAmp * 0.24 + pointerGlow * 0.40;
     float computedSize = baseSize * uPointSizeScale * uPixelRatio * energyBoost / perspectiveDepth;
 
-    gl_PointSize = clamp(computedSize, 1.35, 20.0 * uPixelRatio);
+    gl_PointSize = clamp(computedSize, 2.2 * uPixelRatio, 26.0 * uPixelRatio);
 
     float depthNorm = clamp((mvPosition.z + 10.5) / 11.0, 0.0, 1.0);
     vDepth = depthNorm;
     vColorMix = clamp(aSeed.z * 0.78 + flightAmp * 0.22, 0.0, 1.0);
-    vHighlight = clamp(step(0.88, aSeed.w) * (aSeed.w - 0.88) * 3.8 + pointerGlow * 0.75 + flightAmp * 0.18, 0.0, 1.0);
+    vHighlight = clamp(step(0.86, aSeed.w) * (aSeed.w - 0.86) * 3.8 + pointerGlow * 0.80 + flightAmp * 0.20, 0.0, 1.0);
 
-    float nearFade = smoothstep(0.3, 2.2, -mvPosition.z);
-    float farFade = 1.0 - smoothstep(10.8, 17.0, -mvPosition.z);
-    float baseAlpha = mix(0.24, 0.62, depthNorm) + flightAmp * 0.10;
-    // Ensure final logo silhouette stays clearly legible without blowing out
-    baseAlpha = mix(baseAlpha, 0.46 + depthNorm * 0.22, logoStabilize);
-    vAlpha = clamp(baseAlpha * nearFade * farFade * (0.45 + 0.55 * uIntro), 0.06, 0.76);
+    float nearFade = smoothstep(0.3, 2.1, -mvPosition.z);
+    float farFade = 1.0 - smoothstep(11.2, 17.5, -mvPosition.z);
+    float baseAlpha = mix(0.46, 0.84, depthNorm) + flightAmp * 0.10;
+    baseAlpha = mix(baseAlpha, 0.58 + depthNorm * 0.24, logoStabilize);
+    vAlpha = clamp(baseAlpha * nearFade * farFade * (0.55 + 0.45 * uIntro), 0.12, 0.88);
   }
 `;
 
@@ -194,25 +192,25 @@ export const particleFragmentShader = /* glsl */ `
     float d = length(uv) * 2.0;
     if (d > 1.0) discard;
 
-    // Tight crisp dot core + restrained crimson aura (prevents blurry white cluster bloom)
-    float core = exp(-d * d * 14.5);
-    float halo = pow(1.0 - d, 3.6) * 0.22;
-    float intensity = clamp(core + halo, 0.0, 1.0);
+    // Crisp anti-aliased dot body + tight dark-crimson rim (high clarity without blurry bloom)
+    float dotCore = smoothstep(0.64, 0.14, d);
+    float tightRim = pow(max(0.0, 1.0 - d), 2.4) * 0.34;
+    float intensity = clamp(dotCore * 0.88 + tightRim, 0.0, 1.0);
 
-    // Deeper burgundy & controlled arterial crimson palette
-    vec3 deepBurgundy   = vec3(0.22, 0.012, 0.048);
-    vec3 darkCrimson    = vec3(0.58, 0.032, 0.115);
-    vec3 controlledRed  = vec3(0.88, 0.095, 0.205);
-    vec3 emberAccent    = vec3(1.00, 0.360, 0.420);
+    // Rich burgundy & dark arterial crimson palette with clear contrast against #040406
+    vec3 deepBurgundy   = vec3(0.42, 0.025, 0.085);
+    vec3 darkCrimson    = vec3(0.78, 0.055, 0.165);
+    vec3 crimsonCore    = vec3(0.96, 0.130, 0.255);
+    vec3 emberHighlight = vec3(1.00, 0.420, 0.480);
 
-    vec3 baseColor = mix(deepBurgundy, darkCrimson, smoothstep(0.05, 0.62, vColorMix));
-    baseColor = mix(baseColor, controlledRed, smoothstep(0.48, 1.0, vColorMix) * 0.72 + vDepth * 0.24);
+    vec3 baseColor = mix(deepBurgundy, darkCrimson, smoothstep(0.05, 0.60, vColorMix));
+    baseColor = mix(baseColor, crimsonCore, smoothstep(0.46, 1.0, vColorMix) * 0.72 + vDepth * 0.25);
 
-    // Restrained ember glint instead of bright white core blowout
-    float emberMix = core * (0.12 + vHighlight * 0.34 + vLogoLock * 0.14);
-    vec3 finalColor = mix(baseColor, emberAccent, clamp(emberMix, 0.0, 0.55));
+    // Controlled ember accent on dot centers & pointer wake without white blowout
+    float emberMix = dotCore * (0.08 + vHighlight * 0.28 + vLogoLock * 0.10);
+    vec3 finalColor = mix(baseColor, emberHighlight, clamp(emberMix, 0.0, 0.42));
 
     float alpha = intensity * vAlpha;
-    gl_FragColor = vec4(finalColor * (0.86 + vHighlight * 0.22), alpha);
+    gl_FragColor = vec4(finalColor * (0.94 + vHighlight * 0.20), alpha);
   }
 `;

@@ -14,8 +14,6 @@ export function detectWebGLSupport() {
     if (!gl) return { supported: false, version: 0, maxVertexAttribs: 0 };
     const maxVertexAttribs = gl.getParameter(gl.MAX_VERTEX_ATTRIBS) || 8;
     const isWebGL2 = typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext;
-    const loseExt = gl.getExtension('WEBGL_lose_context');
-    if (loseExt) loseExt.loseContext();
     return {
       supported: true,
       version: isWebGL2 ? 2 : 1,

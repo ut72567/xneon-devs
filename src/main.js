@@ -32,22 +32,31 @@ function bootstrap() {
     rendererImpl.resize(window.innerWidth, window.innerHeight, profile);
   };
 
-  const rendererImpl = webgl.supported
-    ? new ParticleSystem(canvas, profile)
-    : new WebGLFallback(canvas, profile);
+  let rendererImpl;
+  let usingFallback = !webgl.supported;
+  if (webgl.supported) {
+    try {
+      rendererImpl = new ParticleSystem(canvas, profile);
+    } catch {
+      usingFallback = true;
+      rendererImpl = new WebGLFallback(canvas, profile);
+    }
+  } else {
+    rendererImpl = new WebGLFallback(canvas, profile);
+  }
 
   const choreography = new ScrollChoreography(profile);
 
   // Update telemetry readouts
   const countHud = document.getElementById('hud-particle-count');
   if (countHud) {
-    countHud.textContent = webgl.supported
+    countHud.textContent = !usingFallback
       ? `WEBGL${webgl.version} // ${profile.particleCount.toLocaleString()} PARTICLES`
       : '2D FALLBACK FIELD // COMPATIBILITY MODE';
   }
   const footerTech = document.getElementById('footer-renderer-info');
   if (footerTech) {
-    footerTech.textContent = webgl.supported
+    footerTech.textContent = !usingFallback
       ? `WebGL${webgl.version} GPU Point Cloud (${profile.tier.toUpperCase()})`
       : '2D Canvas Compatibility Mode';
   }
@@ -73,8 +82,10 @@ function bootstrap() {
     }
   };
 
+  window.addEventListener('pointerdown', onPointerMove, { passive: true });
   window.addEventListener('pointermove', onPointerMove, { passive: true });
   window.addEventListener('pointerleave', onPointerLeave, { passive: true });
+  window.addEventListener('touchstart', onTouchMove, { passive: true });
   window.addEventListener('touchmove', onTouchMove, { passive: true });
 
   // Debounced resize & orientation handling
@@ -149,7 +160,7 @@ function bootstrap() {
     scrollProgress: choreography.smoothScrollY / choreography.maxScroll,
     particleCount: profile.particleCount,
     tier: profile.tier,
-    webglSupported: webgl.supported,
+    webglSupported: !usingFallback,
   });
 
   rafId = requestAnimationFrame(frame);
